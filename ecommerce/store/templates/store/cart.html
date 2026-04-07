@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="cart-wrapper">
+    <h1>Your Cart 🛒</h1>
+
+    {% if items %}
+        <div class="cart-items">
+
+           {% for item in items %}
+<div class="cart-card">
+
+    <div class="cart-info">
+        <h3>{{ item.product.name }}</h3>
+        <p>₹{{ item.product.price }}</p>
+    </div>
+
+    <div class="quantity-controls">
+        <a href="{% url 'update_item' item.product.id 'remove' %}">➖</a>
+        <span>{{ item.quantity }}</span>
+        <a href="{% url 'update_item' item.product.id 'add' %}">➕</a>
+    </div>
+
+    <div class="cart-total">
+        ₹{{ item.product.price|floatformat:2|add:item.quantity }}
+    </div>
+
+</div>
+{% endfor %}
+
+        </div>
+
+        <div class="cart-summary">
+            <h2>Total: ₹{{ order.get_total }}</h2>
+            <button class="checkout-btn">Checkout</button>
+        </div>
+
+    {% else %}
+        <div class="empty-cart">
+            <h2>Your cart is empty 😢</h2>
+            <a href="/" class="shop-btn">Continue Shopping</a>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

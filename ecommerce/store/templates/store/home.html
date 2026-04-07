@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AP Internationals</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">AP Internationals</div>
+        
+        <input type="text" placeholder="Search products..." class="search-bar">
+
+        <nav class="nav">
+
+        {% if request.user.is_authenticated %}
+        <span>{{ request.user.username }}</span>
+        <a href="{% url 'logout' %}">Logout</a>
+        {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        {% endif %}
+
+        <a href="{% url 'cart' %}">Cart</a>
+        <a href="#">Orders</a>
+        <a href="#">Address</a>
+
+        </nav> 
+        </header>
+
+    <!-- Slider -->
+    <section class="slider">
+        <div class="slides">
+            <div class="slide">Big Sale 🔥</div>
+            <div class="slide">New Arrivals ✨</div>
+            <div class="slide">Best Deals 💯</div>
+        </div>
+    </section>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Welcome to AP Internationals</h1>
+        <p>Your one-stop shop for everything</p>
+        <button>Shop Now</button>
+    </section>
+
+    <!-- Products -->
+     
+    <section class="products">
+        <section class="products">
+
+    {% for product in products %}
+    <div class="product-card">
+            {% if product.image %}
+    <img src="{{ product.image.url }}" class="product-img">
+    {% endif %}
+
+        <h3>{{ product.name }}</h3>
+        <p>₹{{ product.price }}</p>
+
+        <a href="{% url 'add_to_cart' product.id %}">
+            <button>Add to Cart</button>
+        </a>
+    </div>
+    {% endfor %}
+
+</section>
+
+<section class="products">
+
+{% for product in products %}
+<div class="product-card">
+
+    <!-- Clickable Image -->
+    <a href="#">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" class="product-img">
+        {% endif %}
+    </a>
+
+    <h3>{{ product.name }}</h3>
+    <p>₹{{ product.price }}</p>
+
+    <div class="product-buttons">
+        <a href="{% url 'add_to_cart' product.id %}">
+            <button class="cart-btn">Add to Cart</button>
+        </a>
+
+        <a href="#">
+            <button class="buy-btn">Buy Now</button>
+        </a>
+    </div>
+
+</div>
+{% endfor %}
+
+</section>
+        
+
+    <!-- Footer -->
+    <footer class="footer">
+        <a href="#">Contact Us</a>
+        <a href="#">Help</a>
+        <a href="#">About Us</a>
+    </footer>
+
+</body>
+</html>
+
